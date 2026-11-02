@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/site';
+@source '../views/account';
+@source '../views/layouts/site.blade.php';
+@source '../views/components/site';
+
+@theme {
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+    --color-navy: #0E0338;
+    --color-navy-deep: #0A0229;
+    --color-navy-soft: #1C1446;
+    --color-gold: #C2802B;
+    --color-gold-dark: #8A5A1C;
+    --color-gold-light: #E9C98F;
+    --color-cream: #F3E3C7;
+    --color-ivory: #FAF7F2;
+    --color-sand: #F3EDE4;
+    --color-tan: #DCC7AA;
+    --color-line: #E8DFD2;
+    --color-ink: #3B3554;
+    --color-muted: #6B6380;
+    --color-lilac: #D9D4EA;
+    --color-placeholder: #E6DCCF;
+    --color-placeholder-text: #5E4C39;
+
+    --animate-marquee: marquee 38s linear infinite;
+
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-ivory font-sans font-light text-navy antialiased;
+    }
+
+    a {
+        @apply transition-colors;
+    }
+
+    [x-cloak], [hidden] {
+        display: none !important;
+    }
+}
+
+@utility container-site {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
+}
+
+@utility kicker {
+    @apply text-xs uppercase tracking-[0.3em] text-gold-dark;
+}
+
+@utility heading-section {
+    @apply font-serif text-4xl leading-[1.1] font-normal sm:text-5xl lg:text-[56px];
+}
+
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2.5 px-7 py-4 text-xs tracking-[0.2em] uppercase transition;
+}
+
+@utility btn-gold {
+    @apply btn bg-gold font-medium text-navy hover:bg-gold-light;
+}
+
+@utility btn-navy {
+    @apply btn bg-navy text-ivory hover:bg-navy-soft;
+}
+
+@utility btn-outline {
+    @apply btn border border-navy text-navy hover:bg-navy hover:text-ivory;
+}
+
+@utility btn-outline-light {
+    @apply btn border border-gold-light text-cream hover:bg-gold-light hover:text-navy;
+}
+
+@utility link-underline {
+    @apply border-b border-gold pb-1 text-xs tracking-[0.2em] uppercase hover:text-gold-dark;
+}
+
+@utility media-placeholder {
+    @apply flex items-center justify-center bg-placeholder text-center text-[11px] tracking-[0.24em] text-placeholder-text uppercase;
+}
+
+@utility field-label {
+    @apply mb-2 block text-xs tracking-[0.2em] text-ink uppercase;
+}
+
+@utility field {
+    @apply w-full border border-line bg-white px-4 py-3.5 text-base text-navy outline-none transition placeholder:text-muted/70 focus:border-navy;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-sm text-red-700;
+}
+
+.prose-site p {
+    @apply mb-5 leading-[1.8] text-ink;
+}
+

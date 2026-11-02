@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views/admin';
+@source '../views/layouts/admin.blade.php';
+@source '../views/components/admin';
+@source '../js/admin.js';
+
+@theme {
+    --font-sans: 'Urbanist', ui-sans-serif, system-ui, sans-serif;
+
+    --color-navy: #0E0338;
+    --color-navy-soft: #1C1446;
+    --color-gold: #C2802B;
+    --color-gold-dark: #8A5A1C;
+    --color-gold-light: #E9C98F;
+    --color-gold-wash: #F6EAD8;
+    --color-canvas: #F3F1EC;
+    --color-panel: #F7F5F1;
+    --color-line: #ECE8E1;
+    --color-ink: #4A4366;
+    --color-muted: #6B6380;
+    --color-lilac: #E9E6F2;
+    --color-lilac-strong: #DDD8EA;
+    --color-sky-wash: #E6EEF8;
+    --color-sky-ink: #1E4C8A;
+    --color-mint-wash: #E3F1E8;
+    --color-mint-ink: #1F6B45;
+}
+
+@layer base {
+    body {
+        @apply bg-canvas font-sans text-sm text-navy antialiased;
+    }
+}
+
+@utility card {
+    @apply rounded-[28px] bg-white p-5;
+}
+
+@utility icon-btn {
+    @apply flex size-11 shrink-0 items-center justify-center rounded-full bg-canvas text-navy transition hover:bg-lilac;
+}
+
+@utility a-btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition;
+}
+
+@utility a-btn-primary {
+    @apply a-btn bg-navy text-white hover:bg-navy-soft;
+}
+
+@utility a-btn-light {
+    @apply a-btn bg-white text-navy ring-1 ring-line hover:bg-panel;
+}
+
+@utility a-btn-danger {
+    @apply a-btn bg-red-50 text-red-700 hover:bg-red-100;
+}
+
+@utility a-label {
+    @apply mb-1.5 block text-xs font-semibold text-ink;
+}
+
+@utility a-input {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-sm text-navy outline-none transition placeholder:text-muted/70 focus:border-navy focus:ring-2 focus:ring-lilac;
+}
+
+@utility a-error {
+    @apply mt-1 text-xs font-medium text-red-700;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap;
+}
+
+@utility badge-gold {
+    @apply badge bg-gold-wash text-gold-dark; 
+}
+
+@utility badge-navy {
+    @apply badge bg-lilac text-navy; 
+}
+
+@utility badge-blue {
+    @apply badge bg-sky-wash text-sky-ink; 
+}
+
+@utility badge-green {
+    @apply badge bg-mint-wash text-mint-ink; 
+}
+
+@utility badge-gray {
+    @apply badge bg-canvas text-muted; 
+}
+
+
+.side-item {
+    @apply flex h-11 items-center gap-3 rounded-full px-3.5 font-medium text-navy transition hover:bg-canvas;
+}
+
+.side-item[aria-current='page'] {
+    @apply bg-navy font-semibold text-white hover:bg-navy;
+}
+
+.side-item[aria-current='page'] svg {
+    @apply text-gold-light;
+}
+
+@utility table-admin {
+    @apply w-full min-w-[640px] border-separate border-spacing-y-1 text-sm;
+}
+
+.table-admin th {
+    @apply px-3 py-2 text-left text-xs font-medium text-muted;
+}
+
+.table-admin td {
+    @apply px-3 py-2.5 align-middle;
+}
+
+.table-admin tbody tr {
+    @apply transition hover:bg-panel;
+}
+
+.table-admin tbody td:first-child {
+    @apply rounded-l-2xl;
+}
+
+.table-admin tbody td:last-child {
+    @apply rounded-r-2xl;
+}
+
+
+/* Collapsed sidebar (desktop): icons only. */
+@media (min-width: 640px) {
+    .sidebar-collapsed .sidebar {
+        width: 4rem;
+    }
+
+    .sidebar-collapsed .side-label,
+    .sidebar-collapsed .side-group-title,
+    .sidebar-collapsed .side-count {
+        display: none;
+    }
+
+    .sidebar-collapsed .side-item {
+        justify-content: center;
+        padding-inline: 0;
+    }
+
+    .sidebar-collapsed .side-dot {
+        display: block;
+    }
+
+    .sidebar-collapsed .toggle-expand {
+        display: block;
+    }
+
+    .sidebar-collapsed .toggle-collapse {
+        display: none;
+    }
+}
+
+.translate-status[data-state='loading']::after {
+    content: '…';
+}
+
+/* Mobile: the side menu opens as a drawer from the left. */
+@media (max-width: 639px) {
+    .admin-menu-open .sidebar {
+        translate: 0 0;
+        box-shadow: 0 0 60px rgba(14, 3, 56, 0.25);
+    }
+
+    .admin-menu-open .admin-backdrop {
+        display: block;
+    }
+
+    .admin-menu-open body {
+        overflow: hidden;
+    }
+}

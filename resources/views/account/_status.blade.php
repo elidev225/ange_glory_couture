@@ -1,0 +1,2 @@
+@php($tones = ['gold' => 'bg-[#F6EAD8] text-gold-dark', 'navy' => 'bg-[#E9E6F2] text-navy', 'blue' => 'bg-[#E6EEF8] text-[#1E4C8A]', 'green' => 'bg-[#E3F1E8] text-[#1F6B45]', 'gray' => 'bg-sand text-muted'])
+<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium {{ $tones[$status->tone()] }}"><span aria-hidden="true" class="size-1.5 rounded-full bg-current"></span>{{ $status->label() }}</span>
