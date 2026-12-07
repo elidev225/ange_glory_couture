@@ -66,7 +66,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/parametres', [SettingController::class, 'edit'])->name('settings.edit');
             Route::put('/parametres', [SettingController::class, 'update'])->name('settings.update');
             Route::get('/journal', ActivityLogController::class)->name('activity');
-        });
+        }); 
 
         Route::middleware('can:manage-users')->group(function () {
             Route::resource('utilisateurs', UserController::class)->except('show')->parameters(['utilisateurs' => 'user'])->names('users');
